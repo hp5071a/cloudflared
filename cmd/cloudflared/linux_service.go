@@ -65,6 +65,10 @@ Type=notify
 ExecStart={{ .Path }} --no-autoupdate{{ range .ExtraArgs }} {{ . }}{{ end }}
 Restart=on-failure
 RestartSec=5s
+DynamicUser=true
+Environment="TUNNEL_EDGE_IP_VERSION=auto"
+ExecStartPre=+/sbin/sysctl -w net.core.rmem_max=7500000
+ExecStartPre=+/sbin/sysctl -w net.core.wmem_max=7500000
 
 [Install]
 WantedBy=multi-user.target
